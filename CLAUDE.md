@@ -38,7 +38,7 @@ cd mcp && npm run dev    # Watch mode for development
 
 ## Deployment
 
-Production is Railway at https://familytable.seanmckenna.app; pushing to `main` deploys. `railway.json` sets the builder and start command, `scripts/start.sh` applies migrations at boot (not at build — the build sandbox can't reach the private Postgres network), and `/api/health` gates the traffic swap. Full runbook in [docs/DEPLOY.md](docs/DEPLOY.md).
+Production is Railway at https://familytable.seanmckenna.app; pushing to `main` deploys. `.railway/railway.ts` describes the project (builder, start command, health check, database backups) and takes effect only through `railway config plan` then `railway config apply`, not on push; `scripts/start.sh` applies migrations at boot (not at build — the build sandbox can't reach the private Postgres network), and `/api/health` gates the traffic swap. Full runbook in [docs/DEPLOY.md](docs/DEPLOY.md).
 
 Do not add `prisma migrate deploy` back into `npm run build`, and never run `prisma db push` against production — commit migration files instead.
 
