@@ -32,7 +32,9 @@ crash leaves the running site untouched.
 
 ## Build and start
 
-Controlled by [`railway.json`](../railway.json):
+Described in [`.railway/railway.ts`](../.railway/railway.ts). Railway doesn't read
+that file on push. After editing it, run `railway config plan`, read the plan
+(anything left out of the file is deleted), then `railway config apply`.
 
 - **Builder**: Railpack (auto-detects Next.js; no Dockerfile needed)
 - **Build**: `npm run build` → `prisma generate && next build`
@@ -43,6 +45,9 @@ Migrations run at **boot**, not at build. Railway's build sandbox has no route
 to the private Postgres network, so `DATABASE_URL` only resolves at runtime.
 Running them at boot also means a bad migration fails the release before the
 healthcheck passes, keeping the old container in service.
+
+The database volume is backed up daily and weekly by Railway. The schedule is in
+the same file.
 
 ## Environment variables
 
